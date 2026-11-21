@@ -1,5 +1,4 @@
 global ft_putchar
-global ft_putstr
 
 ft_putchar:
     push rbp
