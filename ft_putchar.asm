@@ -1,4 +1,5 @@
 global ft_putchar
+global ft_putstr
 
 ft_putchar:
     push rbp
@@ -9,7 +10,24 @@ ft_putchar:
     mov rdx, 1
     mov rsi, [rbp-8]
     syscall
-    mov rsp, rbp
     pop rbp
     ret
+    
+ft_putstr:
+    sub rsp, 8
+    mov [rsp], rdi
+    jmp .loop_str
+    ret
+    
+.loop_str:
+    mov rdi, [rsp]
+    cmp byte [rdi], 0
+    je .done
+    call ft_putchar
+    inc qword [rsp]
+    jmp .loop_str
 
+
+.done:
+    add rsp, 8
+    ret

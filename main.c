@@ -1,6 +1,5 @@
-void    ft_putchar(char c);
+void    ft_putstr(char* str);
 
 int main() {
-    ft_putchar('a');
-    ft_putchar('\n');
+    ft_putstr("bonjour");
 }
